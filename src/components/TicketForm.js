@@ -4,12 +4,14 @@ export default function TicketForm({ dispatch, editingTicket }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState("1");
+  const [category, setCategory] = useState("bug");
 
   useEffect(() => {
     if (editingTicket) {
       setTitle(editingTicket.title);
       setDescription(editingTicket.description);
       setPriority(editingTicket.priority);
+      setCategory(editingTicket.category || "bug");
     } else {
       clearForm();
     }
@@ -21,10 +23,18 @@ export default function TicketForm({ dispatch, editingTicket }) {
     3: "High",
   };
 
+  const categoryOptions = [
+    { value: "bug", label: "Bug" },
+    { value: "feature", label: "Feature Request" },
+    { value: "improvement", label: "Improvement" },
+    { value: "task", label: "Task" },
+  ];
+
   const clearForm = () => {
     setTitle("");
     setDescription("");
     setPriority("1");
+    setCategory("bug");
   };
 
   const handleSubmit = (e) => {
@@ -35,6 +45,7 @@ export default function TicketForm({ dispatch, editingTicket }) {
       title,
       description,
       priority: priority,
+      category,
     };
 
     dispatch({
@@ -71,6 +82,22 @@ export default function TicketForm({ dispatch, editingTicket }) {
           className="form-input"
           onChange={(e) => setDescription(e.target.value)}
         />
+      </div>
+
+      <div className="form-row">
+        <label htmlFor="ticket-category">Category</label>
+        <select
+          id="ticket-category"
+          value={category}
+          className="form-input"
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          {categoryOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       <fieldset className="priority-fieldset">

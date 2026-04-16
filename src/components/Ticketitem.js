@@ -13,7 +13,14 @@ export default function TicketItem({ ticket, dispatch }) {
     3: "High",
   };
 
-  const { id, title, description, priority } = ticket;
+  const categoryLabels = {
+    bug: "Bug",
+    feature: "Feature Request",
+    improvement: "Improvement",
+    task: "Task",
+  };
+
+  const { id, title, description, priority, category } = ticket;
 
   return (
     <div className="ticket-item">
@@ -21,7 +28,10 @@ export default function TicketItem({ ticket, dispatch }) {
 
       <div className="ticket-meta">
         <h3>{title}</h3>
-        <span className="ticket-priority">{priorityLabels[priority]}</span>
+        <div className="ticket-tags">
+          <span className="ticket-priority">{priorityLabels[priority]}</span>
+          <span className="ticket-category">{categoryLabels[category]}</span>
+        </div>
       </div>
 
       <p>{description}</p>
@@ -37,7 +47,11 @@ export default function TicketItem({ ticket, dispatch }) {
         <button
           type="button"
           className="button secondary"
-          onClick={() => dispatch({ type: "DELETE_TICKET", payload: { id } })}
+          onClick={() => {
+            if (window.confirm("Are you sure you want to delete this ticket?")) {
+              dispatch({ type: "DELETE_TICKET", payload: { id } });
+            }
+          }}
         >
           Delete
         </button>
